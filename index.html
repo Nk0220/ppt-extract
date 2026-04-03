@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT知识点提取器 - 智能提取核心干货</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 PPT知识点提取器</h1>
+            <p class="subtitle">智能提取PPT核心干货，一键整理知识点 | 无需注册 · 打开即用 · 完全免费</p>
+        </header>
+
+        <!-- 上传区域 -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <h3>拖拽PPT文件到这里</h3>
+                <p>或点击选择文件（支持 .ppt .pptx）</p>
+                <input type="file" id="fileInput" accept=".ppt,.pptx" hidden>
+                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    选择PPT文件
+                </button>
+                <div class="file-info" id="fileInfo"></div>
+            </div>
+        </section>
+
+        <!-- 加载区域 -->
+        <section class="loading-section" id="loadingSection" style="display: none;">
+            <div class="loading-spinner"></div>
+            <h3>正在解析PPT，提取知识点...</h3>
+            <p>请稍候，大文件可能需要几秒时间</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">正在解析文件...</p>
+        </section>
+
+        <!-- 结果展示区域 -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div class="result-header">
+                <h3>提取完成 ✓</h3>
+                <div class="actions">
+                    <button class="action-btn" onclick="exportAllToTxt()">
+                        📄 导出TXT
+                    </button>
+                    <button class="action-btn" onclick="generateMindMap()">
+                        🧠 思维导图
+                    </button>
+                    <button class="action-btn" onclick="copyAllText()">
+                        📋 复制全部
+                    </button>
+                    <button class="action-btn secondary" onclick="resetPage()">
+                        ← 重新上传
+                    </button>
+                </div>
+            </div>
+
+            <!-- 汇总 -->
+            <div class="summary-card">
+                <h4>📊 全局知识点汇总</h4>
+                <div id="summaryContent" class="summary-content"></div>
+            </div>
+
+            <!-- 思维导图区域 -->
+            <div class="mindmap-section" id="mindmapSection" style="display: none;">
+                <h4>🧠 知识点思维导图</h4>
+                <div id="mindmapContent" class="mindmap-content"></div>
+            </div>
+
+            <!-- 分页展示 -->
+            <div class="pages-tabs" id="pagesTabs"></div>
+            <div class="pages-content" id="pagesContent"></div>
+        </section>
+
+        <footer>
+            <p>💡 特点：无需注册 · 零门槛使用 · 隐私保护（文件在本地处理，不上传到服务器）</p>
+        </footer>
+    </div>
+
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.min.js"></script>
+    <script src="https://unpkg.com/xml2js@0.6.2/xml2js.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
